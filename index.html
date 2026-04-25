@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Water Flow Runner</title>
+    <meta name="description" content="A neon fluid endless runner built on HTML5 Canvas." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-card">
+        <div class="hud-label">Distance</div>
+        <div class="hud-value" id="distVal">0</div>
+      </div>
+      <div class="hud-card">
+        <div class="hud-label">State</div>
+        <div class="hud-value" id="stateVal">💧 Liquid</div>
+      </div>
+    </div>
+
+    <div id="hint" class="hidden">
+      ← → / A D move • SPACE compress • SHIFT expand • 1 Liquid • 2 Ice • 3 Vapor
+    </div>
+
+    <!-- Menu -->
+    <div id="menu" class="overlay">
+      <h1 class="title">WATER FLOW</h1>
+      <p class="subtitle">R&nbsp;U&nbsp;N&nbsp;N&nbsp;E&nbsp;R</p>
+      <button id="startBtn" class="btn">FLOW START</button>
+      <p class="blurb">Become a fluid. Morph through obstacles. Survive the pressure.</p>
+      <div class="controls">
+        <span>← → / A D — move</span>
+        <span>SPACE — compress</span>
+        <span>SHIFT — expand</span>
+        <span>1 / 2 / 3 — change state</span>
+      </div>
+      <p id="bestMenu" class="best"></p>
+    </div>
+
+    <!-- Game over -->
+    <div id="over" class="overlay hidden">
+      <h2 class="title fail">FLOW BROKEN</h2>
+      <div class="hud-label">Distance</div>
+      <div class="big" id="overDist">0</div>
+      <p class="best">Best: <span id="bestOver">0</span></p>
+      <button id="retryBtn" class="btn">RETRY</button>
+      <button id="menuBtn" class="textbtn">← back to menu</button>
+    </div>
+
+    <!-- OPTIONAL background music: drop a file at audio/ambient.mp3 (see README in chat) -->
+    <audio id="bgm" src="audio/ambient.mp3" loop preload="auto"></audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
+
